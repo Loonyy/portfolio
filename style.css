@@ -22,18 +22,24 @@ header .pill{font-size:14px;min-height:46px;padding:0 21px;gap:12px}
 .pill:hover{background-color:#ffffff10;color:white;transform:translateY(-2px)}
 .pill:active{transform:scale(.97)}
 .pill svg{width:19px;height:19px}
-.primary,.primary:hover,.open-project,.filters button[aria-pressed=true]{
- color:#101828;
- background:radial-gradient(ellipse 76% 90% at 14% 0%,#fff,transparent 85%),
-  linear-gradient(168deg,#e7efff 6%,#c6d7ed 52%,#e5edff 86%,#f6f9ff);
- border:1px solid #f4faff;
- box-shadow:inset 0 1px 1px white,inset 0 -2px 3px #657da447,0 3px 8px #02061233;
+.pill.primary,.open-project,.filters button[aria-pressed=true]{
+ color:#fff;
+ background-color:rgba(134,164,230,.15);
+ background-image:radial-gradient(ellipse 85% 85% at 6% 0%,#daefff40,transparent 84%),
+  radial-gradient(ellipse 80% 65% at 96% 105%,#b39cff30,transparent 86%),
+  linear-gradient(155deg,#f1f7ff15,transparent 53%,#ebedff0d);
+ backdrop-filter:blur(10px) saturate(145%);
+ border:1px solid #c3d9ff70;
+ border-top-color:#ebf6ffad;
+ box-shadow:inset 0 1px 1px #ffffff36,inset 0 -1px 1px #c4d8ff26,inset 0 0 10px #a8c9ff0c,0 4px 12px #0205122e;
 }
 header .primary{border-radius:15px}
-.pill:not(.primary){background:linear-gradient(160deg,#dae9ff13,#9abbef06);box-shadow:inset 0 1px 0 #ffffff12}
-.pill.primary:hover,.open-project:hover{filter:brightness(1.06);border-color:white}
-.pill.primary:active,.open-project:active{box-shadow:inset 0 2px 5px #536a8a55}
-
+.pill:not(.primary){background-color:#b9d4ff09;border-color:#dbe8ff3b;box-shadow:inset 0 1px 0 #ffffff10}
+.pill.primary:hover,.open-project:hover,.filters button[aria-pressed=true]:hover{background-color:#a4baff40;border-color:#dbeaffbd;color:white}
+.pill:active,.open-project:active{box-shadow:inset 0 2px 6px #03082770}
+@media(prefers-reduced-transparency:reduce){
+ .pill.primary,.open-project,.filters button[aria-pressed=true]{background:#31405f;backdrop-filter:none}
+}
 .menu{display:none}
 .hero{display:flex;align-items:center;min-height:clamp(490px,42vw,650px);position:relative;padding:42px 0 90px}
 
@@ -92,7 +98,7 @@ nav a{position:relative;transition:color .2s}
 nav a:after{content:'';position:absolute;inset:auto 0 -7px;height:2px;background:var(--grad);transform:scaleX(0);transform-origin:right;transition:transform .32s cubic-bezier(.2,.7,.2,1)}
 nav a:hover:after,nav a:focus-visible:after{transform:scaleX(1);transform-origin:left}
 .pill{position:relative;overflow:hidden;transition:filter .24s,transform .28s,background-color .25s,border-color .25s}
-.pill:after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 31%,#ffffff05 39%,#ffffff80 49%,#ffffff20 56%,transparent 65%);transform:translateX(-110%);pointer-events:none}
+.pill:after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 31%,#ffffff05 39%,#ffffff36 49%,#ffffff0c 56%,transparent 65%);transform:translateX(-110%);pointer-events:none}
 .pill:hover:after{transform:translateX(110%);transition:transform .62s}
 .pill:hover{border-color:#cee6ff}
 .pill svg{transition:translate .25s}
@@ -235,7 +241,7 @@ footer a:last-child{justify-self:end}
 .caption{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:16px;padding:20px 14px 14px}
 .caption p{grid-column:1/-1;margin:10px 0 0}
 .open-project{display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:750;padding:10px 18px;border-radius:13px;transition:opacity .23s,transform .28s}
-.open-project:hover{color:#0b0a14}
+
 @media(hover:hover) and (pointer:fine){
  .projects article:not(:hover):not(:focus-within) .open-project{opacity:0;transform:translateY(5px);pointer-events:none}
 }
@@ -412,7 +418,7 @@ body:has(#crop[open]){overflow:hidden}
 .filters{gap:8px}
 .filters button{min-height:42px;max-width:100%;padding:8px 19px;border-radius:13px;border:1px solid #ffffff2e;background:#a2acff0c;font-size:14px;font-weight:650;color:#d8d9e9;transition:background-color .2s,border-color .2s;overflow-wrap:anywhere}
 .filters button:hover{border-color:#b6aeff9c;background-color:#938df821}
-.filters button[aria-pressed=true]:hover{border-color:white}
+.filters button[aria-pressed=true]{font-weight:800;border-color:#cae4ffab}
 .project-heading{gap:7px 12px;min-width:0}
 .project-heading .category{font-size:12px;line-height:1.45;font-weight:600;color:#d3cbff;padding:3px 10px;border-radius:20px;background:#a393ff16;border:1px solid #b9a7ff32;max-width:100%}
 #editor select{display:block;width:100%;margin-top:7px;padding:12px;border-radius:12px;border:1px solid #ffffff35;background:#090b13;color:white;font:inherit;font-size:16px;cursor:pointer}
