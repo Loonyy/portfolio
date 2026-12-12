@@ -105,6 +105,27 @@ function gallery(item,signal){
  signal.addEventListener('abort',()=>{clearTimeout(timer);watcher.disconnect()},{once:true});
  return frame;
 }
+let selectedCategory='';
+function setupFilters(works){
+ const filters=$('.filters');
+ const labels=[...new Set(works.map(w=>w.category||'Другое'))];
+ if(!labels.includes(selectedCategory))selectedCategory='';
+ filters.replaceChildren();
+ filters.hidden=!works.length;
+ const cards=Array.from($('.projects').children);
+ function select(label){
+  selectedCategory=label;
+  for(const button of filters.children)button.setAttribute('aria-pressed',String(button.value===label));
+  cards.forEach(card=>{card.hidden=!!label&&card.dataset.category!==label});
+ }
+ for(const label of ['',...labels]){
+  const button=document.createElement('button');
+  button.type='button';button.value=label;button.textContent=label||'Все';
+  button.onclick=()=>select(label);
+  filters.append(button);
+ }
+ select(selectedCategory);
+}
 let catalog,events,loading=false;
 async function loadSite(){
  if(loading)return;
@@ -130,7 +151,11 @@ async function loadSite(){
   caption.className='caption';
   const title=document.createElement('h3');
   title.textContent=item.title;
-  caption.append(title);
+  el.dataset.category=item.category||'Другое';
+  const heading=document.createElement('div'),badge=document.createElement('span');
+  heading.className='project-heading';badge.className='category';
+  badge.textContent=el.dataset.category;
+  heading.append(title,badge);caption.append(heading);
   if(item.url){
    const open=projectLink(item);
    open.className='open-project';
@@ -144,6 +169,7 @@ async function loadSite(){
   }
   $('.projects').append(el);
  }
+ setupFilters(works);
  if(initial&&['#contacts','#faq','#work'].includes(location.hash))$(location.hash).scrollIntoView({behavior:'instant'});
  }catch{
   if(catalog===undefined)$('#empty').textContent='Не удалось загрузить работы. Обновите страницу.';
