@@ -6,6 +6,7 @@
 :root{color-scheme:dark;--line:#ffffff24;--grad:linear-gradient(112deg,#acfcf1,#5deaca 54%,#c4ff87);scroll-behavior:smooth;scroll-padding-top:20px}
 body{margin:auto;background:#07080e;color:#f8f8ff;font:550 16px Manrope,sans-serif;max-width:1536px;padding:0 6%;overflow-x:clip}
 
+#top,#top *{-webkit-user-select:none;user-select:none}
 [hidden]{display:none!important}
 a,button{color:inherit;text-decoration:none;cursor:pointer}
 button,textarea,input{font:inherit;background:none;border:none}
@@ -79,12 +80,12 @@ body{padding:0 6%}header{height:78px}.logo{font-size:16px}.logo img{width:30px}
 .menu[aria-expanded=true] span:last-child{transform:translateY(-4px) rotate(-45deg)}
 nav{display:none;position:absolute;top:100%;width:100%;background:#151620;border:1px solid var(--line);border-radius:18px;padding:12px;gap:0}
 nav.open{display:grid}nav a{padding:14px}
-.hero{flex-direction:column;padding:28px 0 38px;text-align:center;gap:44px}
+.hero{flex-direction:column;min-height:0;padding:clamp(38px,8vw,60px) 0 clamp(54px,10vw,76px);text-align:center}
 .actions{justify-content:center}
 h1{font-size:min(9.65vw,72px);margin:0 0 22px}
 .hero p{max-width:26em;margin:auto;font-size:16px}
 .actions{gap:10px;margin-top:28px}.pill{min-height:50px;font-size:14px;padding:0 16px}
-.art{position:relative;right:auto;width:min(67%,312px)}
+.art{display:none}
 .grid,.projects,.split{grid-template-columns:1fr;gap:16px}.split{gap:36px}
 .grid article{padding:26px}.grid svg{margin-bottom:16px}
 main>section:not(.hero){padding:44px 0 50px}summary{font-size:17px}

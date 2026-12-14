@@ -6,7 +6,7 @@
 <title>Портфолио — разработка сайтов и Telegram-ботов</title>
 <meta name="description" content="Создание сайтов и Telegram-ботов. Подключение сайта к вашему боту для получения заявок и уведомлений о заказах.">
 <link rel="icon" href="assets/star.svg?v=aurora">
-<link rel="stylesheet" href="style.css?v=aurora">
+<link rel="stylesheet" href="style.css?v=aurora2">
 
 <script defer src="crop.js"></script><script defer src="projects.js"></script><script defer src="app.js"></script>
 </head>
@@ -28,7 +28,10 @@
 <div class="actions"><a class="pill primary" href="#work">Смотреть работы</a><a class="pill" href="#services">Услуги</a>
 <a class="work-count" href="#work"><strong>—</strong><span>в портфолио</span></a></div>
 </div>
-<div class="art" aria-hidden="true"><img src="assets/loop.webp" fetchpriority="high" alt=""></div>
+<picture class="art" aria-hidden="true">
+<source media="(max-width: 800px)" srcset="assets/star.svg?v=aurora">
+<img src="assets/loop.webp" fetchpriority="high" alt="">
+</picture>
 </section>
 <section id="services">
 <h2>Услуги</h2>
